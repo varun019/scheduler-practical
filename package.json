@@ -1,0 +1,33 @@
+{
+  "name": "openslot-scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small scheduling app: share your availability, let others book a time.",
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "setup": "npm install && node scripts/create-env.mjs",
+    "dev": "concurrently -k -n api,web -c green,yellow \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "test": "npm run test -w backend",
+    "test:ui": "npm run build && node --test scripts/ui.test.mjs",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "playwright-core": "^1.66.1",
+    "typescript-eslint": "^8.79.0"
+  }
+}

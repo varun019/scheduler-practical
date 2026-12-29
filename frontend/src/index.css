@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+
+  --color-ink: #12261f;
+  --color-muted: #465a51;
+  --color-faint: #93a29b;
+  --color-ground: #edf3f0;
+  --color-line: #d3dfd9;
+  --color-field: #7d9087;
+  --color-pine: #0f5c4a;
+  --color-pine-deep: #0a4638;
+  --color-mint: #cfe6dc;
+  --color-marigold: #ffc247;
+  --color-danger: #b3261e;
+  --color-danger-ink: #8c1d18;
+  --color-danger-soft: #fce9e7;
+}
+
+@layer base {
+  body {
+    @apply bg-ground font-sans text-ink antialiased;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-marigold);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+}
