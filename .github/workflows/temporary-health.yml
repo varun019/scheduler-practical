@@ -1,0 +1,24 @@
+name: Temporary deployment health check
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/temporary-health.yml]
+  schedule:
+    - cron: '3,13,23,33,43,53 * 30-31 12 *'
+    - cron: '3,13,23,33,43,53 * 1-4 1 *'
+
+permissions: {}
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check API until the end of Monday in India
+        run: |
+          # GitHub cron has no year field. Never contact the service after expiry.
+          if (( $(date -u +%s) >= $(date -ud '2027-01-04 18:30 UTC' +%s) )); then
+            exit 0
+          fi
+          curl -fsS --max-time 80 --retry 1 --retry-delay 5 \
+            https://scheduler-practical.onrender.com/api/health | jq -e '.status == "ok"'
+        shell: bash
